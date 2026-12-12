@@ -1530,12 +1530,12 @@ body {
   line-height: 1.4;
 }
 
-.diff-output .diff-added {
-  background: var(--cf-surface-success-alt);
-}
-
-.diff-output .diff-removed {
-  background: var(--cf-surface-danger);
+/* react-diff-view 的配色变量只在 :root 定义了浅色取值，深色主题下新增/删除行与文字选区
+   会是浅色底配浅色文字。库自身的规则都通过 var(--diff-*) 取色，在表格上改写变量即可整体换肤。 */
+[data-theme="dark"] .diff-output .diff {
+  --diff-code-insert-background-color: var(--cf-surface-success-alt);
+  --diff-code-delete-background-color: var(--cf-surface-danger);
+  --diff-selection-background-color: #264f78;
 }
 
 /* QrCodeGenerator组件样式 */
